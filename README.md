@@ -20,6 +20,8 @@ Coordinates are `io.hugouwu.d3mons:d3mons-<module>`, sources are in `commonMain`
 | `d3mons-format` | d3's number format language: `,.2f`, `$,.2f`, `.3s`, `,.3s`, `#x`, `~g`, SI prefixes, grouping, padding |
 | `d3mons-interpolate` | numbers, round, RGB/HSL/OKLab/OKLCH colours, lists, piecewise ramps, discrete steps, numbers-in-strings |
 | `d3mons-time` | UTC intervals (second…year) with floor/ceil/round/offset/range/count/every, calendar ticks, strftime-style formatting |
+| `d3mons-hierarchy` | `hierarchy` (sum, sort, leaves, each), `treemap` with squarify/resquarify tiling, padding and rounding |
+| `d3mons-dsv` | CSV/TSV reader and writer: quoted cells, embedded delimiters, BOM, CRLF |
 | `d3mons-scale` | `linear` (invert, clamp, nice, ticks) and `band` (padding, align, step, bandwidth, nearest) |
 | `d3mons-shape` | `line`, `area`, `arc`, `pie`, `symbol`, `stack`; curves: linear, step×3, basis, cardinal, catmull-rom, monotone x/y, natural |
 | `d3mons-axis` | bottom/top/left/right axes over continuous and band scales: ticks, formatters, labels, sizing |
@@ -30,7 +32,7 @@ Coordinates are `io.hugouwu.d3mons:d3mons-<module>`, sources are in `commonMain`
 
 Every ported module is checked against the real thing: `tools/parity` generates committed fixtures from d3 (and from culori for the OKLab/OKLCH spaces d3 does not have), and the JVM test suite asserts agreement — 880 format cases, 216 interpolate cases, 102 time cases, 24 colour-conversion cases, 83 shape cases. Four whole charts are serialised to SVG and diffed against committed goldens under `backend-svg/src/jvmTest/resources/golden`.
 
-Next, in order: motion (asing/	ween/frame driver), then the layout modules (force, hierarchy).
+Next, in order: motion (easings, tween, frame driver), then `force`/`quadtree`/`random` and the remaining layouts.
 
 ## Shape of the library
 
@@ -83,7 +85,7 @@ Needs a JDK 21 toolchain (any newer launcher works). The wrapper pins Gradle 9.8
 ./gradlew :examples:run
 ```
 
-That writes six charts as both SVG and PNG plus an `index.html` gallery to `examples/build/preview/` — a line+area chart, bars, a donut, a scatter, stacked areas and a colour-ramp comparison. Every chart is one immutable `Scene`; the SVGs come from `backend-svg` and the PNGs from `backend-skiko`, so the two backends are always compared on the same input.
+That writes six charts as both SVG and PNG, plus a US-population treemap (SVG, PNG, 81 interpolated frames and an HTML player) plus an `index.html` gallery to `examples/build/preview/` — a line+area chart, bars, a donut, a scatter, stacked areas and a colour-ramp comparison. Every chart is one immutable `Scene`; the SVGs come from `backend-svg` and the PNGs from `backend-skiko`, so the two backends are always compared on the same input.
 
 ``bash
 ./gradlew :examples-compose:run

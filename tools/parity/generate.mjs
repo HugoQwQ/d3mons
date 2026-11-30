@@ -17,6 +17,7 @@ import {
 import { rgb } from "d3-color";
 import { utcDay, utcHour, utcMinute, utcMonth, utcSecond, utcTicks, utcWeek, utcYear } from "d3-time";
 import { utcFormat } from "d3-time-format";
+import { hierarchy, treemap, treemapResquarify, treemapSquarify } from "d3-hierarchy";
 import {
   area,
   curveBasis,
@@ -274,3 +275,54 @@ for (const [orderName, orderFn, offsetName, offsetFn] of [
 }
 
 write("shape/src/jvmTest/resources/parity/shape.tsv", "kind, curve/order, ..., expected commands or spans", shapeRows);
+// ------------------------------------------------------------ hierarchy
+
+const treeData = {
+  name: "root",
+  children: [
+    { name: "A", children: [{ name: "A1", value: 4 }, { name: "A2", value: 2 }, { name: "A3", value: 1 }] },
+    { name: "B", children: [{ name: "B1", value: 3 }, { name: "B2", value: 2 }, { name: "B3", value: 3 }] },
+    { name: "C", children: [{ name: "C1", value: 5 }, { name: "C2", value: 1 }, { name: "C3", value: 2 }] },
+  ],
+};
+
+const pathOf = (node) => {
+  const parts = [];
+  for (let n = node; n.parent; n = n.parent) parts.unshift(n.data.name);
+  return parts.join("/");
+};
+
+const hierarchyRows = [];
+const tree = () =>
+  hierarchy(treeData, (d) => d.children)
+    .sum((d) => d.value ?? 0)
+    .sort((a, b) => b.value - a.value);
+
+for (const node of tree().descendants()) {
+  hierarchyRows.push(["node", pathOf(node), String(node.value), String(node.depth), String(node.height)].join("\t"));
+}
+for (const node of tree().leaves()) {
+  hierarchyRows.push(["leaf", pathOf(node), String(node.value)].join("\t"));
+}
+
+function treemapRows(label, tile, sizes, paddingMode, round) {
+  const root = tree();
+  const layout = treemap()
+    .tile(tile)
+    .padding(paddingMode === "leafParents" ? (d) => (d.height === 1 ? 1 : 0) : 0)
+    .round(round);
+  sizes.forEach(([w, h], pass) => {
+    layout.size([w, h])(root);
+    for (const node of root.descendants()) {
+      hierarchyRows.push(
+        ["rect", label, String(pass), pathOf(node), `${node.x0},${node.y0},${node.x1},${node.y1}`].join("\t"),
+      );
+    }
+  });
+}
+
+treemapRows("squarify-plain", treemapSquarify, [[100, 100]], "none", false);
+treemapRows("squarify-padded", treemapSquarify, [[300, 200]], "leafParents", true);
+treemapRows("resquarify", treemapResquarify, [[300, 200], [150, 100], [90, 60]], "leafParents", true);
+
+write("hierarchy/src/jvmTest/resources/parity/hierarchy.tsv", "kind, ..., expected", hierarchyRows);

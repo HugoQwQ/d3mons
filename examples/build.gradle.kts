@@ -33,6 +33,8 @@ dependencies {
     implementation(project(":axis"))
     implementation(project(":backend-svg"))
     implementation(project(":backend-skiko"))
+    implementation(project(":hierarchy"))
+    implementation(project(":dsv"))
     runtimeOnly("org.jetbrains.skiko:$skikoRuntime:$skikoVersion")
     implementation(project(":interpolate"))
     implementation(project(":format"))

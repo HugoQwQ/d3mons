@@ -24,6 +24,8 @@ include(
     ":render",
     ":shape",
     ":axis",
+    ":hierarchy",
+    ":dsv",
     ":format",
     ":backend-svg",
     ":compose",

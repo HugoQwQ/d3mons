@@ -63,6 +63,7 @@ fun main(args: Array<String>) {
     File(output, "index.html").writeText(indexPage(charts.map { it.first }))
 
     println("wrote ${charts.size} charts to ${output.absolutePath}")
+    renderPopulation(output)
     println("open ${File(output, "index.html").absolutePath}")
 }
 
