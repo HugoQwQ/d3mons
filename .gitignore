@@ -12,6 +12,7 @@ tools/**/package-lock.json
 
 # Private design notes (not published)
 .local/
+tools
 
 # IDE
 .idea/
