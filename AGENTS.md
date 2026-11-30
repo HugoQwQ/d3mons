@@ -21,6 +21,12 @@
 
 ## Verification
 
-No build exists yet. When the first module lands, add the exact commands here — build, test, formatting, API validation, fixture regeneration — and keep `README.md` free of them. Until then, any "verified" claim about this repo is a claim about documents only.
+Run these before claiming a change works:
+
+- `./gradlew build` — compile, tests, ktfmt check. Green here is the bar.
+- `./gradlew allTests` — tests only.
+- `./gradlew ktfmtFormat` — apply formatting. `build` fails when formatting drifts, so never hand-argue style; run the formatter.
+
+A module is wired in `settings.gradle.kts` and its build file gets `explicitApi()`, `jvmToolchain(21)`, `jvm()` and `ktfmt { kotlinLangStyle() }`. Types that appear in a module's public signatures must arrive through `api(project(...))`; `implementation(project(...))` hides them from consumers and breaks their compile.
 
 Where behaviour exists, it is checked in this order of preference: unit and property tests, d3 parity fixtures (`1e-9`), golden SVGs, and last, perceptual image comparison.
