@@ -1,0 +1,26 @@
+# Gradle / Kotlin
+.gradle/
+build/
+out/
+.kotlin/
+local.properties
+*.hprof
+
+# Node (dev-only: parity fixture generation)
+node_modules/
+tools/**/package-lock.json
+
+# Private design notes (not published)
+.local/
+
+# IDE
+.idea/
+.run/
+
+# Test artefacts
+*.png
+!docs/**/*.png
+
+# OS
+.DS_Store
+Thumbs.db
