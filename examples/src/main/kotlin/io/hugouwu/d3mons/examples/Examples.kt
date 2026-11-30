@@ -336,7 +336,7 @@ private fun indexPage(names: List<String>): String {
         </head>
         <body>
           <h1>d3mons examples</h1>
-          <main>
+2          <main>
         $cards
           </main>
         </body>
