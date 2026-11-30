@@ -75,7 +75,7 @@ class SvgTest {
         assertTrue(svg.contains("<stop offset=\"0\" stop-color=\"#ffffff\"/>"), svg)
         assertTrue(svg.contains("<stop offset=\"1\" stop-color=\"#000000\"/>"), svg)
         assertTrue(
-            svg.contains("<g transform=\"matrix(1 0 0 1 5 5)\" opacity=\"0.5\" data-id=\"0\">"),
+            svg.contains("<g transform=\"matrix(1 0 0 1 5 5)\" opacity=\"0.5\" data-id=\"-1\">"),
             svg,
         )
         assertTrue(svg.contains("fill=\"url(#gradient0)\""), svg)

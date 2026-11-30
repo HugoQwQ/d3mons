@@ -5,7 +5,12 @@ import io.hugouwu.d3mons.geometry.Affine
 import io.hugouwu.d3mons.geometry.Path
 import io.hugouwu.d3mons.geometry.Point
 
-/** The stable identifier of a node inside one scene, assigned in emission order. */
+/**
+ * The stable identifier of a node inside one scene.
+ *
+ * Ids you supply are also the only nodes the hit index knows about; unnamed nodes receive negative
+ * auto ids for diagnostics and can never collide with yours.
+ */
 @JvmInline public value class NodeId(public val value: Long)
 
 /** One element of a [Scene]. Nodes are immutable values, never handles. */

@@ -51,11 +51,31 @@ public fun scene(
 internal class SceneContext(
     val measurer: TextMeasurer,
 ) {
-    private var nextId: Long = 0
+    // Auto ids are negative so they can never collide with ids a caller picks. Only explicit ids
+    // become hit regions, so decoration stays out of the index.
+    private var nextAutoId: Long = -1
+    private var nextAllocatedId: Long = 0
+    private val used = mutableSetOf<Long>()
 
     val hits: MutableList<HitEntry> = mutableListOf()
 
-    fun newNodeId(): NodeId = NodeId(nextId++)
+    fun newNodeId(): NodeId {
+        val id = NodeId(nextAutoId)
+        nextAutoId -= 1
+        return id
+    }
+
+    fun allocateId(): NodeId {
+        while (used.contains(nextAllocatedId)) nextAllocatedId++
+        return NodeId(nextAllocatedId++)
+    }
+
+    fun explicitId(id: NodeId): NodeId {
+        require(used.add(id.value)) {
+            "NodeId ${id.value} is already used in this scene; call allocateId() or pick another"
+        }
+        return id
+    }
 }
 
 /** The receiver of `scene { }` and `group { }`. */
@@ -75,47 +95,56 @@ internal constructor(
 
     private val mutableNodes: MutableList<Node> = mutableListOf()
 
+    /** Allocates an id owned by the caller, for interactive nodes that need no external meaning. */
+    public fun allocateId(): NodeId = context.allocateId()
+
     /** Appends a node unchanged. */
     public fun node(node: Node) {
         mutableNodes += node
     }
 
-    /** Appends a filled and/or stroked path; a filled path becomes a hit region. */
+    /**
+     * Appends a filled and/or stroked path. Only an explicitly identified filled path is a hit
+     * region, so a decorative area never steals the pointer.
+     */
     public fun path(
         path: Path,
         style: Style = Style.None,
         id: NodeId? = null,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         mutableNodes += PathNode(path, style, nodeId)
-        if (style.fill != null)
+        if (id != null && style.fill != null)
             context.hits += HitEntry(nodeId, HitShape.Poly(path).transformed(transform))
     }
 
-    /** Appends a circle, approximated by four cubic segments, with an exact hit region. */
+    /**
+     * Appends a circle, approximated by four cubic segments. Given an explicit id it becomes an
+     * exact disc hit region.
+     */
     public fun circle(
         center: Point,
         radius: Double,
         style: Style = Style.None,
         id: NodeId? = null,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         val path = PathBuilder().apply { circle(center, radius) }.build()
         mutableNodes += PathNode(path, style, nodeId)
-        context.hits += HitEntry(nodeId, HitShape.Disc(center, radius).transformed(transform))
+        if (id != null)
+            context.hits += HitEntry(nodeId, HitShape.Disc(center, radius).transformed(transform))
     }
 
-    /** Appends a rectangle with an exact hit region when filled. */
+    /** Appends a rectangle; given an explicit id it becomes a box hit region. */
     public fun rect(
         rect: Rect,
         style: Style = Style.None,
         id: NodeId? = null,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         val path = PathBuilder().apply { rect(rect) }.build()
         mutableNodes += PathNode(path, style, nodeId)
-        if (style.fill != null)
-            context.hits += HitEntry(nodeId, HitShape.Box(rect).transformed(transform))
+        if (id != null) context.hits += HitEntry(nodeId, HitShape.Box(rect).transformed(transform))
     }
 
     /**
@@ -128,7 +157,7 @@ internal constructor(
         style: Style,
         id: NodeId? = null,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         val path =
             PathBuilder()
                 .apply {
@@ -149,10 +178,11 @@ internal constructor(
         opacity: Double = 1.0,
         id: NodeId? = null,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         val block = TextLayout.layout(text, style, context.measurer, at, anchor)
         mutableNodes += TextNode(block, Style(fill = Paint.Solid(color), opacity = opacity), nodeId)
-        context.hits += HitEntry(nodeId, HitShape.Box(block.bounds).transformed(transform))
+        if (id != null)
+            context.hits += HitEntry(nodeId, HitShape.Box(block.bounds).transformed(transform))
     }
 
     /** Appends a group; the child scope emits nodes relative to [groupTransform]. */
@@ -163,7 +193,7 @@ internal constructor(
         id: NodeId? = null,
         block: SceneScope.() -> Unit,
     ) {
-        val nodeId = id ?: context.newNodeId()
+        val nodeId = id?.let { context.explicitId(it) } ?: context.newNodeId()
         val child = SceneScope(context, transform * groupTransform)
         child.block()
         mutableNodes += Group(child.nodes, groupTransform, clip, opacity, nodeId)

@@ -68,7 +68,7 @@ public class HitIndex
 internal constructor(
     private val entries: List<HitEntry>,
 ) {
-    /** Number of registered regions; nodes without an [NodeId] are not registered. */
+    /** Number of registered regions; only nodes with an explicit id are registered. */
     public val size: Int
         get() = entries.size
 
