@@ -223,14 +223,15 @@ internal fun pathOf(path: io.hugouwu.d3mons.geometry.Path): Path {
     return result
 }
 
-private fun matrixOf(transform: Affine): Matrix =
-    Matrix().apply {
-        this[0, 0] = transform.a.toFloat()
-        this[0, 1] = transform.c.toFloat()
-        this[0, 3] = transform.e.toFloat()
-        this[1, 0] = transform.b.toFloat()
-        this[1, 1] = transform.d.toFloat()
-        this[1, 3] = transform.f.toFloat()
-        this[2, 2] = 1.0f
-        this[3, 3] = 1.0f
-    }
+private fun matrixOf(transform: Affine): Matrix {
+    // Compose stores matrices column-major: element(row, column) = values[column * 4 + row].
+    val matrix = Matrix()
+    val values = matrix.values
+    values[0] = transform.a.toFloat()
+    values[1] = transform.b.toFloat()
+    values[4] = transform.c.toFloat()
+    values[5] = transform.d.toFloat()
+    values[12] = transform.e.toFloat()
+    values[13] = transform.f.toFloat()
+    return matrix
+}

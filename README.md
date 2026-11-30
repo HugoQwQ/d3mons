@@ -85,12 +85,14 @@ Needs a JDK 21 toolchain (any newer launcher works). The wrapper pins Gradle 9.8
 ./gradlew :examples:run
 ```
 
-That writes six charts as both SVG and PNG, plus a US-population treemap (SVG, PNG, 81 interpolated frames and an HTML player) plus an `index.html` gallery to `examples/build/preview/` — a line+area chart, bars, a donut, a scatter, stacked areas and a colour-ramp comparison. Every chart is one immutable `Scene`; the SVGs come from `backend-svg` and the PNGs from `backend-skiko`, so the two backends are always compared on the same input.
+That writes six charts as both SVG and PNG, plus the US-population treemap, to `examples/build/preview/`. The animated version runs in the Compose app:
 
-``bash
+```bash
 ./gradlew :examples-compose:run
-``n
-Opens a desktop Compose window with a live chart: hovering a marker feeds the gesture through `scene.hitIndex` and redraws with the selected point, which is the same immutable-scene path used by every backend.
+```
+
+A desktop Compose window with the population treemap: play/pause and a decade slider drive `withFrameNanos`; each frame interpolates between two pre-laid-out decades, and hovering a state outlines it via `scene.hitIndex`. `./gradlew :examples-compose:renderPreview` renders the same composable headlessly to `build/preview/population-compose.png`.
+
 ## Who this is for
 
 - Kotlin/Compose apps that need charts, maps or diagrams that no chart framework will give them.

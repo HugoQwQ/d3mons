@@ -30,6 +30,7 @@ include(
     ":backend-svg",
     ":compose",
     ":backend-skiko",
+    ":samples",
     ":examples",
     ":examples-compose",
 )
