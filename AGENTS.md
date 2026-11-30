@@ -29,4 +29,6 @@ Run these before claiming a change works:
 
 A module is wired in `settings.gradle.kts` and its build file gets `explicitApi()`, `jvmToolchain(21)`, `jvm()` and `ktfmt { kotlinLangStyle() }`. Types that appear in a module's public signatures must arrive through `api(project(...))`; `implementation(project(...))` hides them from consumers and breaks their compile.
 
+Parity fixtures under `*/src/jvmTest/resources/parity/` are generated, never hand-edited: run `cd tools/parity && npm install && npm run generate` after changing a ported algorithm, and review the TSV diff. Node stays out of the Gradle build; the fixtures are committed so `./gradlew build` needs no Node.
+
 Where behaviour exists, it is checked in this order of preference: unit and property tests, d3 parity fixtures (`1e-9`), golden SVGs, and last, perceptual image comparison.

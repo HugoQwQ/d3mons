@@ -1,0 +1,17 @@
+{
+  "name": "d3mons-parity",
+  "private": true,
+  "type": "module",
+  "description": "Generates d3 parity fixtures for the Kotlin test suite. Dev-only; the Kotlin build never runs this.",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "d3-color": "^3.1.0",
+    "d3-format": "^3.1.0",
+    "d3-interpolate": "^3.0.1",
+    "d3-time": "^3.1.0",
+    "d3-time-format": "^4.1.0"
+  }
+}

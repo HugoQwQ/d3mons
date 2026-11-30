@@ -12,7 +12,6 @@ tools/**/package-lock.json
 
 # Private design notes (not published)
 .local/
-tools
 
 # IDE
 .idea/
@@ -20,7 +19,6 @@ tools
 
 # Test artefacts
 *.png
-!docs/**/*.png
 
 # OS
 .DS_Store

@@ -16,12 +16,17 @@ Coordinates are `io.hugouwu.d3mons:d3mons-<module>`, sources are in `commonMain`
 |---|---|
 | `d3mons-geometry` | `Point`, `Rect`, `Affine`, immutable `Path` over five verbs, `PathSink`, circle/rect builders, containment |
 | `d3mons-array` | `Extent`, `extent`, and d3's `ticks` / `tickIncrement` / `nice` algorithms |
-| `d3mons-color` | 8-bit sRGB `Color`, hex and `rgb()`/`rgba()` parsing, hex output |
+| `d3mons-color` | 8-bit sRGB `Color`, hex and `rgb()`/`rgba()` parsing, RGB/HSL/OKLab/OKLCH conversions |
+| `d3mons-format` | d3's number format language: `,.2f`, `$,.2f`, `.3s`, `,.3s`, `#x`, `~g`, SI prefixes, grouping, padding |
+| `d3mons-interpolate` | numbers, round, RGB/HSL/OKLab/OKLCH colours, lists, piecewise ramps, discrete steps, numbers-in-strings |
+| `d3mons-time` | UTC intervals (second…year) with floor/ceil/round/offset/range/count/every, calendar ticks, strftime-style formatting |
 | `d3mons-scale` | `linear` (invert, clamp, nice, ticks) and `band` (padding, align, step, bandwidth, nearest) |
 | `d3mons-render` | `Scene`, nodes, fill/stroke/paint, text layout against an injected `TextMeasurer`, hit index, `scene { }` DSL |
 | `d3mons-backend-svg` | Deterministic SVG serialisation: paths, text, groups, clips, gradients |
 
-Next, in order: shape generators and curves, axes, number/time formatting, then the Compose and Skiko backends.
+Every ported module is checked against the real thing: `tools/parity` generates committed fixtures from d3 (and from culori for the OKLab/OKLCH spaces d3 does not have), and the JVM test suite asserts agreement — 880 format cases, 216 interpolate cases, 102 time cases, 24 colour-conversion cases.
+
+Next, in order: shape generators and curves, axes, then the Compose and Skiko backends.
 
 ## Shape of the library
 
@@ -61,6 +66,9 @@ Because the scene is a value, a chart can be asserted without pixels: node count
 ./gradlew build          # compiles, runs tests and the ktfmt check
 ./gradlew allTests       # tests only
 ./gradlew ktfmtFormat    # reformat sources (ktfmt, Kotlin style)
+
+# regenerate the parity fixtures (needs Node; writes committed TSV files)
+cd tools/parity && npm install && npm run generate
 ```
 
 Needs a JDK 21 toolchain (any newer launcher works). The wrapper pins Gradle 9.8.2; Kotlin 2.4.21 is in `gradle/libs.versions.toml`. Publishing is not configured yet.

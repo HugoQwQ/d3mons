@@ -18,6 +18,9 @@ include(
     ":array",
     ":color",
     ":scale",
+    ":interpolate",
+    ":time",
     ":render",
+    ":format",
     ":backend-svg",
 )
