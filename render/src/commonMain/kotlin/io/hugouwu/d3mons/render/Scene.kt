@@ -67,6 +67,12 @@ internal constructor(
     internal val nodes: List<Node>
         get() = mutableNodes
 
+    /**
+     * The measurer axes and labels use, so text placement matches the backend that will draw it.
+     */
+    public val measurer: TextMeasurer
+        get() = context.measurer
+
     private val mutableNodes: MutableList<Node> = mutableListOf()
 
     /** Appends a node unchanged. */

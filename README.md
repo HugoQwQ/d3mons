@@ -21,12 +21,14 @@ Coordinates are `io.hugouwu.d3mons:d3mons-<module>`, sources are in `commonMain`
 | `d3mons-interpolate` | numbers, round, RGB/HSL/OKLab/OKLCH colours, lists, piecewise ramps, discrete steps, numbers-in-strings |
 | `d3mons-time` | UTC intervals (second…year) with floor/ceil/round/offset/range/count/every, calendar ticks, strftime-style formatting |
 | `d3mons-scale` | `linear` (invert, clamp, nice, ticks) and `band` (padding, align, step, bandwidth, nearest) |
+| `d3mons-shape` | `line`, `area`, `arc`, `pie`, `symbol`, `stack`; curves: linear, step×3, basis, cardinal, catmull-rom, monotone x/y, natural |
+| `d3mons-axis` | bottom/top/left/right axes over continuous and band scales: ticks, formatters, labels, sizing |
 | `d3mons-render` | `Scene`, nodes, fill/stroke/paint, text layout against an injected `TextMeasurer`, hit index, `scene { }` DSL |
 | `d3mons-backend-svg` | Deterministic SVG serialisation: paths, text, groups, clips, gradients |
 
-Every ported module is checked against the real thing: `tools/parity` generates committed fixtures from d3 (and from culori for the OKLab/OKLCH spaces d3 does not have), and the JVM test suite asserts agreement — 880 format cases, 216 interpolate cases, 102 time cases, 24 colour-conversion cases.
+Every ported module is checked against the real thing: `tools/parity` generates committed fixtures from d3 (and from culori for the OKLab/OKLCH spaces d3 does not have), and the JVM test suite asserts agreement — 880 format cases, 216 interpolate cases, 102 time cases, 24 colour-conversion cases, 83 shape cases. Four whole charts are serialised to SVG and diffed against committed goldens under `backend-svg/src/jvmTest/resources/golden`.
 
-Next, in order: shape generators and curves, axes, then the Compose and Skiko backends.
+Next, in order: the Compose and Skiko backends, then motion and the layout modules (force, hierarchy).
 
 ## Shape of the library
 

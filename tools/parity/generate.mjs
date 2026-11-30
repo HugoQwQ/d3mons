@@ -17,6 +17,25 @@ import {
 import { rgb } from "d3-color";
 import { utcDay, utcHour, utcMinute, utcMonth, utcSecond, utcTicks, utcWeek, utcYear } from "d3-time";
 import { utcFormat } from "d3-time-format";
+import {
+  area,
+  curveBasis,
+  curveCardinal,
+  curveCatmullRom,
+  curveLinear,
+  curveMonotoneX,
+  curveMonotoneY,
+  curveNatural,
+  curveStep,
+  curveStepAfter,
+  curveStepBefore,
+  line,
+  stack,
+  stackOffsetExpand,
+  stackOffsetNone,
+  stackOrderNone,
+  stackOrderReverse,
+} from "d3-shape";
 import { converter, formatHex, interpolate as culoriInterpolate } from "culori";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -168,3 +187,90 @@ for (const [name, interval] of [
 }
 
 write("time/src/jvmTest/resources/parity/time.tsv", "kind, input, ...expected", timeRows);
+
+// ---------------------------------------------------------------- shape
+
+function recorder() {
+  const commands = [];
+  const context = {
+    moveTo: (x, y) => commands.push(`M ${x} ${y}`),
+    lineTo: (x, y) => commands.push(`L ${x} ${y}`),
+    bezierCurveTo: (a, b, c, d, e, f) => commands.push(`C ${a} ${b} ${c} ${d} ${e} ${f}`),
+    closePath: () => commands.push("Z"),
+    arc: () => {},
+    rect: () => {},
+  };
+  return { context, commands };
+}
+
+const shapeCurves = {
+  linear: curveLinear,
+  step: curveStep,
+  stepBefore: curveStepBefore,
+  stepAfter: curveStepAfter,
+  basis: curveBasis,
+  cardinal: curveCardinal,
+  catmullRom: curveCatmullRom,
+  monotoneX: curveMonotoneX,
+  monotoneY: curveMonotoneY,
+  natural: curveNatural,
+};
+
+const shapeDatasets = {
+  plain: [[0, 0], [10, 20], [20, 10], [30, 40], [40, 15], [50, 30]],
+  gap: [[0, 0], [10, 20], null, [30, 40], [40, 15], [50, 30]],
+  two: [[0, 0], [10, 20]],
+  flat: [[0, 5], [10, 5], [20, 5], [30, 5]],
+};
+
+const encodePoints = (points) => points.map((p) => (p === null ? "" : `${p[0]},${p[1]}`)).join(";");
+
+const shapeRows = [];
+for (const [curveName, curveFn] of Object.entries(shapeCurves)) {
+  for (const [datasetName, points] of Object.entries(shapeDatasets)) {
+    const defined = (d) => d !== null;
+    const x = (d) => d[0];
+    const y = (d) => d[1];
+
+    const lineRecorder = recorder();
+    line()
+      .x(x)
+      .y(y)
+      .defined(defined)
+      .curve(curveFn)
+      .context(lineRecorder.context)(points);
+    shapeRows.push(["line", curveName, datasetName, lineRecorder.commands.join("|")].join("\t"));
+
+    const baseline = 100;
+    const areaRecorder = recorder();
+    area()
+      .x(x)
+      .y0(baseline)
+      .y1(y)
+      .defined(defined)
+      .curve(curveFn)
+      .context(areaRecorder.context)(points);
+    shapeRows.push(["area", curveName, datasetName, String(baseline), areaRecorder.commands.join("|")].join("\t"));
+  }
+}
+
+const stackData = [
+  { a: 1, b: 2, c: 3 },
+  { a: 2, b: 1, c: 1 },
+  { a: 3, b: 3, c: 0 },
+];
+for (const [orderName, orderFn, offsetName, offsetFn] of [
+  ["none", stackOrderNone, "none", stackOffsetNone],
+  ["reverse", stackOrderReverse, "none", stackOffsetNone],
+  ["none", stackOrderNone, "expand", stackOffsetExpand],
+]) {
+  const series = stack()
+    .keys(["a", "b", "c"])
+    .value((d, k) => d[k])
+    .order(orderFn)
+    .offset(offsetFn)(stackData);
+  const spans = series.map((s) => s.map((p) => `${p[0]},${p[1]}`).join(";")).join("|");
+  shapeRows.push(["stack", orderName, offsetName, spans].join("\t"));
+}
+
+write("shape/src/jvmTest/resources/parity/shape.tsv", "kind, curve/order, ..., expected commands or spans", shapeRows);

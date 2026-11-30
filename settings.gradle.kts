@@ -21,6 +21,8 @@ include(
     ":interpolate",
     ":time",
     ":render",
+    ":shape",
+    ":axis",
     ":format",
     ":backend-svg",
 )

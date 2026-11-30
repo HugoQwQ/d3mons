@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+  <path d="M 48 203.2 C 75.048 164.8 102.095 126.4 129.143 126.4 C 156.19 126.4 183.238 164.8 210.286 164.8 C 237.333 164.8 264.381 75.2 291.429 75.2 C 318.476 75.2 345.524 139.2 372.571 139.2 C 399.619 139.2 426.667 36.8 453.714 36.8 C 480.762 36.8 507.81 51.733 534.857 62.4 C 561.905 73.067 588.952 86.933 616 100.8 L 616 280 C 588.952 280 561.905 280 534.857 280 C 507.81 280 480.762 280 453.714 280 C 426.667 280 399.619 280 372.571 280 C 345.524 280 318.476 280 291.429 280 C 264.381 280 237.333 280 210.286 280 C 183.238 280 156.19 280 129.143 280 C 102.095 280 75.048 280 48 280 Z" fill="#3b82f6" fill-opacity="0.251" data-id="0"/>
+  <path d="M 48 203.2 C 75.048 164.8 102.095 126.4 129.143 126.4 C 156.19 126.4 183.238 164.8 210.286 164.8 C 237.333 164.8 264.381 75.2 291.429 75.2 C 318.476 75.2 345.524 139.2 372.571 139.2 C 399.619 139.2 426.667 36.8 453.714 36.8 C 480.762 36.8 507.81 51.733 534.857 62.4 C 561.905 73.067 588.952 86.933 616 100.8" fill="none" stroke="#1d4ed8" stroke-width="2" data-id="1"/>
+  <g transform="matrix(1 0 0 1 0 280)" data-id="2">
+    <path d="M 48 0 L 616 0" fill="none" stroke="#000000" data-id="3"/>
+    <path d="M 48 0 L 48 6" fill="none" stroke="#000000" data-id="4"/>
+    <text x="45" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="5">1</text>
+    <path d="M 129.143 0 L 129.143 6" fill="none" stroke="#000000" data-id="6"/>
+    <text x="126.143" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="7">2</text>
+    <path d="M 210.286 0 L 210.286 6" fill="none" stroke="#000000" data-id="8"/>
+    <text x="207.286" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="9">3</text>
+    <path d="M 291.429 0 L 291.429 6" fill="none" stroke="#000000" data-id="10"/>
+    <text x="288.429" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="11">4</text>
+    <path d="M 372.571 0 L 372.571 6" fill="none" stroke="#000000" data-id="12"/>
+    <text x="369.571" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="13">5</text>
+    <path d="M 453.714 0 L 453.714 6" fill="none" stroke="#000000" data-id="14"/>
+    <text x="450.714" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="15">6</text>
+    <path d="M 534.857 0 L 534.857 6" fill="none" stroke="#000000" data-id="16"/>
+    <text x="531.857" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="17">7</text>
+    <path d="M 616 0 L 616 6" fill="none" stroke="#000000" data-id="18"/>
+    <text x="613" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="19">8</text>
+  </g>
+  <g transform="matrix(1 0 0 1 48 0)" data-id="20">
+    <path d="M 0 280 L 0 24" fill="none" stroke="#000000" data-id="21"/>
+    <path d="M 0 280 L -6 280" fill="none" stroke="#000000" data-id="22"/>
+    <text x="-15" y="283" font-family="sans-serif" font-size="10" fill="#000000" data-id="23">0</text>
+    <path d="M 0 228.8 L -6 228.8" fill="none" stroke="#000000" data-id="24"/>
+    <text x="-15" y="231.8" font-family="sans-serif" font-size="10" fill="#000000" data-id="25">2</text>
+    <path d="M 0 177.6 L -6 177.6" fill="none" stroke="#000000" data-id="26"/>
+    <text x="-15" y="180.6" font-family="sans-serif" font-size="10" fill="#000000" data-id="27">4</text>
+    <path d="M 0 126.4 L -6 126.4" fill="none" stroke="#000000" data-id="28"/>
+    <text x="-15" y="129.4" font-family="sans-serif" font-size="10" fill="#000000" data-id="29">6</text>
+    <path d="M 0 75.2 L -6 75.2" fill="none" stroke="#000000" data-id="30"/>
+    <text x="-15" y="78.2" font-family="sans-serif" font-size="10" fill="#000000" data-id="31">8</text>
+    <path d="M 0 24 L -6 24" fill="none" stroke="#000000" data-id="32"/>
+    <text x="-21" y="27" font-family="sans-serif" font-size="10" fill="#000000" data-id="33">10</text>
+  </g>
+  <text x="48" y="16" font-family="sans-serif" font-size="14" fill="#000000" data-id="34">line + area</text>
+</svg>

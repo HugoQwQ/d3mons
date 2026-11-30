@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <rect x="0" y="0" width="640" height="320" fill="#ffffff"/>
+  <path d="M 82.667 177.6 L 80 177.6 L 80 102.4 L 82.667 102.4 Z" fill="#10b981" data-id="0"/>
+  <path d="M 189.333 100.8 L 80 100.8 L 80 179.2 L 189.333 179.2 Z" fill="#10b981" data-id="1"/>
+  <path d="M 296 152 L 80 152 L 80 128 L 296 128 Z" fill="#10b981" data-id="2"/>
+  <path d="M 402.667 49.6 L 80 49.6 L 80 230.4 L 402.667 230.4 Z" fill="#10b981" data-id="3"/>
+  <path d="M 509.333 203.2 L 80 203.2 L 80 76.8 L 509.333 76.8 Z" fill="#10b981" data-id="4"/>
+  <g transform="matrix(1 0 0 1 0 280)" data-id="5">
+    <path d="M 56 0 L 616 0" fill="none" stroke="#000000" data-id="6"/>
+    <path d="M 122.667 0 L 122.667 6" fill="none" stroke="#000000" data-id="7"/>
+    <text x="107.667" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="8">alpha</text>
+    <path d="M 229.333 0 L 229.333 6" fill="none" stroke="#000000" data-id="9"/>
+    <text x="217.333" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="10">beta</text>
+    <path d="M 336 0 L 336 6" fill="none" stroke="#000000" data-id="11"/>
+    <text x="321" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="12">gamma</text>
+    <path d="M 442.667 0 L 442.667 6" fill="none" stroke="#000000" data-id="13"/>
+    <text x="427.667" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="14">delta</text>
+    <path d="M 549.333 0 L 549.333 6" fill="none" stroke="#000000" data-id="15"/>
+    <text x="528.333" y="17" font-family="sans-serif" font-size="10" fill="#000000" data-id="16">epsilon</text>
+  </g>
+  <g transform="matrix(1 0 0 1 56 0)" data-id="17">
+    <path d="M 0 280 L 0 24" fill="none" stroke="#000000" data-id="18"/>
+    <path d="M 0 280 L -6 280" fill="none" stroke="#000000" data-id="19"/>
+    <text x="-15" y="283" font-family="sans-serif" font-size="10" fill="#000000" data-id="20">0</text>
+    <path d="M 0 228.8 L -6 228.8" fill="none" stroke="#000000" data-id="21"/>
+    <text x="-15" y="231.8" font-family="sans-serif" font-size="10" fill="#000000" data-id="22">2</text>
+    <path d="M 0 177.6 L -6 177.6" fill="none" stroke="#000000" data-id="23"/>
+    <text x="-15" y="180.6" font-family="sans-serif" font-size="10" fill="#000000" data-id="24">4</text>
+    <path d="M 0 126.4 L -6 126.4" fill="none" stroke="#000000" data-id="25"/>
+    <text x="-15" y="129.4" font-family="sans-serif" font-size="10" fill="#000000" data-id="26">6</text>
+    <path d="M 0 75.2 L -6 75.2" fill="none" stroke="#000000" data-id="27"/>
+    <text x="-15" y="78.2" font-family="sans-serif" font-size="10" fill="#000000" data-id="28">8</text>
+    <path d="M 0 24 L -6 24" fill="none" stroke="#000000" data-id="29"/>
+    <text x="-21" y="27" font-family="sans-serif" font-size="10" fill="#000000" data-id="30">10</text>
+  </g>
+  <text x="48" y="16" font-family="sans-serif" font-size="14" fill="#000000" data-id="31">bars</text>
+</svg>

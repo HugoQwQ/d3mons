@@ -31,4 +31,6 @@ A module is wired in `settings.gradle.kts` and its build file gets `explicitApi(
 
 Parity fixtures under `*/src/jvmTest/resources/parity/` are generated, never hand-edited: run `cd tools/parity && npm install && npm run generate` after changing a ported algorithm, and review the TSV diff. Node stays out of the Gradle build; the fixtures are committed so `./gradlew build` needs no Node.
 
+The SVG gallery goldens in `backend-svg/src/jvmTest/resources/golden/` are generated too: `D3MONS_UPDATE_GOLDENS=1 ./gradlew :backend-svg:jvmTest`, then read the SVG diff before committing it.
+
 Where behaviour exists, it is checked in this order of preference: unit and property tests, d3 parity fixtures (`1e-9`), golden SVGs, and last, perceptual image comparison.

@@ -12,7 +12,11 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies { api(project(":render")) }
-        commonTest.dependencies { implementation(kotlin("test")) }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(project(":shape"))
+            implementation(project(":axis"))
+        }
     }
 }
 
