@@ -7,6 +7,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        google()
         mavenCentral()
     }
 }
@@ -25,5 +26,8 @@ include(
     ":axis",
     ":format",
     ":backend-svg",
+    ":compose",
+    ":backend-skiko",
     ":examples",
+    ":examples-compose",
 )

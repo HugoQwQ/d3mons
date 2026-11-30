@@ -23,6 +23,7 @@ import io.hugouwu.d3mons.scale.Scales
 import io.hugouwu.d3mons.shape.Curves
 import io.hugouwu.d3mons.shape.Shapes
 import io.hugouwu.d3mons.shape.StackOffset
+import io.hugouwu.d3mons.skiko.SkiaBackend
 import io.hugouwu.d3mons.svg.Svg
 import java.io.File
 
@@ -57,6 +58,7 @@ fun main(args: Array<String>) {
 
     for ((name, scene) in charts) {
         File(output, "$name.svg").writeText(Svg.serialize(scene))
+        SkiaBackend.writePng(scene, File(output, "$name.png"), scale = 2.0f)
     }
     File(output, "index.html").writeText(indexPage(charts.map { it.first }))
 
@@ -69,7 +71,7 @@ private fun chart(
     subtitle: String,
     build: SceneScope.() -> Unit,
 ): Scene =
-    scene(WIDTH, HEIGHT, background = Paint.Solid(Color.White)) {
+    scene(WIDTH, HEIGHT, measurer = io.hugouwu.d3mons.skiko.SkiaTextMeasurer(), background = Paint.Solid(Color.White)) {
         text(title, Point(24.0, 30.0), titleStyle, color = ink)
         text(subtitle, Point(24.0, 48.0), TextStyle(size = 11.0), color = muted)
         build()
