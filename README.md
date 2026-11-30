@@ -75,6 +75,13 @@ cd tools/parity && npm install && npm run generate
 
 Needs a JDK 21 toolchain (any newer launcher works). The wrapper pins Gradle 9.8.2; Kotlin 2.4.21 is in `gradle/libs.versions.toml`. Publishing is not configured yet.
 
+## Examples
+
+```bash
+./gradlew :examples:run
+```
+
+That writes six charts as SVG plus an `index.html` gallery to `examples/build/preview/` — a line+area chart, bars, a donut, a scatter, stacked areas and a colour-ramp comparison. Every chart is one immutable `Scene` serialised by `backend-svg`; open the HTML file in a browser to see them together.
 ## Who this is for
 
 - Kotlin/Compose apps that need charts, maps or diagrams that no chart framework will give them.

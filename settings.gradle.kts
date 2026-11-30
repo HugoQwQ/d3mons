@@ -25,4 +25,5 @@ include(
     ":axis",
     ":format",
     ":backend-svg",
+    ":examples",
 )

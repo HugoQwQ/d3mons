@@ -127,9 +127,10 @@ internal constructor(
                     sink.arc(0.0, 0.0, r1, outerStart, outerEnd, anticlockwise = !clockwise)
                 }
 
-                if (!(r0 > EPSILON) || !(innerDelta > EPSILON)) {
-                    sink.lineTo(x10, y10)
-                } else {
+                // The outer arc left the pen at the outer radius; step in to the inner circle
+                // before drawing it, exactly as d3's path context inserts a lineTo here.
+                sink.lineTo(x10, y10)
+                if (r0 > EPSILON && innerDelta > EPSILON) {
                     sink.arc(0.0, 0.0, r0, innerEnd, innerStart, anticlockwise = clockwise)
                 }
                 sink.close()
