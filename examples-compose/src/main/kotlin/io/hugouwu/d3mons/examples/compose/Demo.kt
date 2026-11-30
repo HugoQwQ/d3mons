@@ -49,9 +49,27 @@ fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = "d3mons — US population treemap",
-        state = rememberWindowState(width = 780.dp, height = 880.dp),
+        state = rememberWindowState(width = 820.dp, height = 900.dp),
     ) {
         MaterialTheme { Surface(modifier = Modifier.fillMaxSize()) { PopulationDemo() } }
+    }
+}
+
+@Composable
+private fun DemoScreen() {
+    var tab by remember { mutableStateOf(0) }
+    Column(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { tab = 0 }) { Text("US population") }
+            Button(onClick = { tab = 1 }) { Text("Force graph") }
+        }
+        when (tab) {
+            0 -> PopulationDemo()
+            else -> ForceGraphDemo()
+        }
     }
 }
 
@@ -81,7 +99,7 @@ private fun PopulationDemo() {
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(20.dp),
+        modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column {

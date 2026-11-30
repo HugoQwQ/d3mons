@@ -1,6 +1,7 @@
 package io.hugouwu.d3mons.examples.compose
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,35 +26,63 @@ private const val WIDTH = 700.0
 private const val HEIGHT = 700.0
 
 /**
- * Renders the same composable the window shows, headlessly, so CI and the README can see the
- * Compose output without a display.
+ * Renders the same composables the window shows, headlessly, so CI and the docs can see the Compose
+ * output without a display.
  */
 fun main() {
+    write(populationPreview(), "population-compose.png")
+    write(forcePreview(), "force-compose.png")
+}
+
+private fun populationPreview(): Image {
     val data = loadCensus(WIDTH, HEIGHT)
     val frames = data.frames()
-
-    val image =
-        renderComposeScene(width = 740, height = 820) {
-            MaterialTheme {
-                Column(
-                    modifier = Modifier.background(Color.White).padding(20.dp),
-                    verticalArrangement =
-                        androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        "US population by state, 1790–1990",
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        "1990 · d3mons-hierarchy treemap, resquarified, rendered by Compose",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    PreviewChart(data, frames.last())
-                }
+    return renderComposeScene(width = 740, height = 820) {
+        MaterialTheme {
+            Column(
+                modifier = Modifier.background(Color.White).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    "US population by state, 1790–1990",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    "1990 · d3mons-hierarchy treemap, resquarified, rendered by Compose",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                PopulationPreviewChart(data, frames.last())
             }
         }
+    }
+}
 
-    val output = File("build/preview/population-compose.png")
+private fun forcePreview(): Image {
+    val graph = DemoGraph()
+    val simulation = graph.simulation()
+    repeat(220) { simulation.tick() }
+    return renderComposeScene(width = 800, height = 690) {
+        MaterialTheme {
+            Column(
+                modifier = Modifier.background(Color.White).padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text("Force-directed graph", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "96 nodes, ${graph.links.size} links — forceSimulation stepped from the Compose clock",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                ForcePreviewChart(graph)
+            }
+        }
+    }
+}
+
+private fun write(
+    image: Image,
+    name: String,
+) {
+    val output = File("build/preview/$name")
     output.parentFile?.mkdirs()
     val bytes = image.encodeToData(EncodedImageFormat.PNG)?.bytes ?: error("could not encode PNG")
     output.writeBytes(bytes)
@@ -61,7 +90,7 @@ fun main() {
 }
 
 @Composable
-private fun PreviewChart(
+private fun PopulationPreviewChart(
     data: io.hugouwu.d3mons.samples.CensusData,
     frame: io.hugouwu.d3mons.samples.TreemapFrame,
 ) {
@@ -71,4 +100,10 @@ private fun PreviewChart(
     Chart(scene = scene, modifier = Modifier.size(scene.width.dp, scene.height.dp))
 }
 
-@Suppress("unused") private fun unused(image: Image): Image = image
+@Composable
+private fun ForcePreviewChart(graph: DemoGraph) {
+    val textMeasurer = rememberTextMeasurer()
+    val measurer = remember(textMeasurer) { ComposeTextMeasurer(textMeasurer) }
+    val scene = remember(graph) { graph.scene(frame = 220, measurer = measurer) }
+    Chart(scene = scene, modifier = Modifier.size(scene.width.dp, scene.height.dp))
+}

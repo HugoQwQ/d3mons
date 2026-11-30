@@ -18,6 +18,8 @@ import { rgb } from "d3-color";
 import { utcDay, utcHour, utcMinute, utcMonth, utcSecond, utcTicks, utcWeek, utcYear } from "d3-time";
 import { utcFormat } from "d3-time-format";
 import { hierarchy, treemap, treemapResquarify, treemapSquarify } from "d3-hierarchy";
+import { randomBates, randomExponential, randomInt, randomLcg, randomNormal, randomUniform } from "d3-random";
+import { easeBackIn, easeBackInOut, easeBackOut, easeBounceIn, easeBounceInOut, easeBounceOut, easeCircleIn, easeCircleInOut, easeCircleOut, easeCubicIn, easeCubicInOut, easeCubicOut, easeElasticIn, easeElasticInOut, easeElasticOut, easeExpIn, easeExpInOut, easeExpOut, easeLinear, easeQuadIn, easeQuadInOut, easeQuadOut, easeSinIn, easeSinInOut, easeSinOut } from "d3-ease";
 import {
   area,
   curveBasis,
@@ -326,3 +328,55 @@ treemapRows("squarify-padded", treemapSquarify, [[300, 200]], "leafParents", tru
 treemapRows("resquarify", treemapResquarify, [[300, 200], [150, 100], [90, 60]], "leafParents", true);
 
 write("hierarchy/src/jvmTest/resources/parity/hierarchy.tsv", "kind, ..., expected", hierarchyRows);
+// -------------------------------------------------------------- random
+
+const randomRows = [];
+const seeds = [1, 42, 0.5, 12345];
+for (const seed of seeds) {
+  const draws = (fn, count = 5) => Array.from({ length: count }, () => fn()).map((v) => String(v)).join(",");
+  randomRows.push(["lcg", seed, "", draws(randomLcg(seed))].join("\t"));
+  randomRows.push(["uniform", seed, "2,5", draws(randomUniform.source(randomLcg(seed))(2, 5))].join("\t"));
+  randomRows.push(["int", seed, "0,10", draws(randomInt.source(randomLcg(seed))(0, 10))].join("\t"));
+  randomRows.push(["normal", seed, "0,1", draws(randomNormal.source(randomLcg(seed))(0, 1))].join("\t"));
+  randomRows.push(["exponential", seed, "2", draws(randomExponential.source(randomLcg(seed))(2))].join("\t"));
+  randomRows.push(["bates", seed, "4", draws(randomBates.source(randomLcg(seed))(4))].join("\t"));
+}
+write("random/src/jvmTest/resources/parity/random.tsv", "kind, seed, params, five draws", randomRows);
+
+// ---------------------------------------------------------------- ease
+
+const easings = {
+  linear: easeLinear,
+  quadIn: easeQuadIn,
+  quadOut: easeQuadOut,
+  quadInOut: easeQuadInOut,
+  cubicIn: easeCubicIn,
+  cubicOut: easeCubicOut,
+  cubicInOut: easeCubicInOut,
+  sinIn: easeSinIn,
+  sinOut: easeSinOut,
+  sinInOut: easeSinInOut,
+  expIn: easeExpIn,
+  expOut: easeExpOut,
+  expInOut: easeExpInOut,
+  circleIn: easeCircleIn,
+  circleOut: easeCircleOut,
+  circleInOut: easeCircleInOut,
+  bounceIn: easeBounceIn,
+  bounceOut: easeBounceOut,
+  bounceInOut: easeBounceInOut,
+  backIn: easeBackIn,
+  backOut: easeBackOut,
+  backInOut: easeBackInOut,
+  elasticIn: easeElasticIn,
+  elasticOut: easeElasticOut,
+  elasticInOut: easeElasticInOut,
+};
+
+const easeRows = [];
+for (const [name, fn] of Object.entries(easings)) {
+  for (const t of [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]) {
+    easeRows.push([name, String(t), String(fn(t))].join("\t"));
+  }
+}
+write("motion/src/jvmTest/resources/parity/ease.tsv", "name, t, expected", easeRows);

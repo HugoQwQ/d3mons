@@ -22,6 +22,9 @@ Coordinates are `io.hugouwu.d3mons:d3mons-<module>`, sources are in `commonMain`
 | `d3mons-time` | UTC intervals (second…year) with floor/ceil/round/offset/range/count/every, calendar ticks, strftime-style formatting |
 | `d3mons-hierarchy` | `hierarchy` (sum, sort, leaves, each), `treemap` with squarify/resquarify tiling, padding and rounding |
 | `d3mons-dsv` | CSV/TSV reader and writer: quoted cells, embedded delimiters, BOM, CRLF |
+| `d3mons-random` | d3-random's LCG plus uniform, int, normal, log-normal, exponential, Irwin–Hall and Bates; fixed-seed by default |
+| `d3mons-motion` | easings (quad, cubic, sin, exp, circle, bounce, back, elastic), `Tween`, `Keyframes`; the host owns the clock |
+| `d3mons-force` | `forceSimulation` with link, many-body (exact pairwise), collide, center, x/y and radial forces; pinned nodes |
 | `d3mons-scale` | `linear` (invert, clamp, nice, ticks) and `band` (padding, align, step, bandwidth, nearest) |
 | `d3mons-shape` | `line`, `area`, `arc`, `pie`, `symbol`, `stack`; curves: linear, step×3, basis, cardinal, catmull-rom, monotone x/y, natural |
 | `d3mons-axis` | bottom/top/left/right axes over continuous and band scales: ticks, formatters, labels, sizing |
@@ -91,7 +94,7 @@ That writes six charts as both SVG and PNG, plus the US-population treemap, to `
 ./gradlew :examples-compose:run
 ```
 
-A desktop Compose window with the population treemap: play/pause and a decade slider drive `withFrameNanos`; each frame interpolates between two pre-laid-out decades, and hovering a state outlines it via `scene.hitIndex`. `./gradlew :examples-compose:renderPreview` renders the same composable headlessly to `build/preview/population-compose.png`.
+A desktop Compose window with two screens — the population treemap and a live force-directed graph. On the treemap side, play/pause and a decade slider drive `withFrameNanos`; each frame interpolates between two pre-laid-out decades, and hovering a state outlines it via `scene.hitIndex`. `./gradlew :examples-compose:renderPreview` renders the same composable headlessly to `build/preview/population-compose.png`.
 
 ## Who this is for
 
